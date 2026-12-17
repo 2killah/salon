@@ -52,7 +52,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=backend
 
       - name: Scan backend image with Trivy (CRITICAL)
-        uses: aquasecurity/trivy-action@0.29.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ghcr.io/${{ steps.meta.outputs.owner }}/salon-backend:${{ steps.meta.outputs.sha_tag }}
           format: table
@@ -72,7 +72,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=frontend
 
       - name: Scan frontend image with Trivy (CRITICAL)
-        uses: aquasecurity/trivy-action@0.29.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ghcr.io/${{ steps.meta.outputs.owner }}/salon-frontend:${{ steps.meta.outputs.sha_tag }}
           format: table
